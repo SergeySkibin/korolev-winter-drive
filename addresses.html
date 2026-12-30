@@ -36,11 +36,11 @@ let lon=(37.8133803+(45+(-x+.13*z)/1.0169)/62500).toFixed(6),lat=(55.9181247+(40
 game.href='index.html#wall='+i+'-'+j
 pano.href='https://yandex.ru/maps/20728/korolev/?ll='+lon+','+lat+'&panorama%5Bpoint%5D='+lon+','+lat+'&panorama%5Bdirection%5D='+yaw.toFixed(2)+',5&z=19'
 }
-sel.onchange();if(i===8882||i===8695){
+sel.onchange();if([8882,8695,8884,8948].includes(i)){
 let box=el.querySelector('div'),home=i===8882;let nav=document.createElement('div')
 nav.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin-top:8px'
-for(let [v,title] of home?[[108,'Дикси'],[107,'Здравсити'],[115,'Салон дверей'],[109,'Двор'],[116,'Подъезд № 4'],[110,'Площадка']]:[[123,'Магазины'],[124,'Ермолино и Lamoda'],[125,'Двор']]){let a=document.createElement('a');a.href='index.html?camera=walk#view='+v;a.textContent=title;nav.append(a)}
-let link=document.createElement('a');link.textContent='Панорама двора ↗';link.target='_blank';link.rel='noopener';link.href='https://yandex.ru/maps/20728/korolev/?panorama%5Bpoint%5D='+(home?'37.812402,55.919538':'37.81238,55.91869')+'&panorama%5Bdirection%5D='+(home?'187':'7')+',6&z=19';nav.append(link);box.append(nav)
+for(let [v,title] of i===8948?[[146,"Почта"],[147,"Фасад"],[148,"Проезд"]]:i===8884?[[130,"Фасад"],[133,"Подъезды"],[134,"Торец"],[135,"Роспись"],[144,"Двор"]]:home?[[108,'Дикси'],[107,'Здравсити'],[115,'Салон дверей'],[109,'Двор'],[116,'Подъезд № 4'],[110,'Площадка']]:[[123,'Магазины'],[124,'Ермолино и Lamoda'],[125,"Двор"],[137,"Подъезды"],[139,"Боковое крыло"],[145,"Проезд"],[140,"Ozon"],[141,"True Gamers"],[142,"Lamoda"]]){let a=document.createElement('a');a.href='index.html?camera=walk#view='+v;a.textContent=title;nav.append(a)}
+let link=document.createElement('a');link.textContent='Панорама двора ↗';link.target='_blank';link.rel='noopener';link.href='https://yandex.ru/maps/20728/korolev/?panorama%5Bpoint%5D='+ (i===8948?'37.815065,55.919901':i===8884?'37.813921,55.919938':home?'37.812402,55.919538':'37.81238,55.91869')+'&panorama%5Bdirection%5D='+(i===8948?'97':i===8884?'187':home?'187':'7')+',6&z=19';nav.append(link);if(i===8948)link.textContent="Панорама улицы ↗";box.append(nav)
 }main.append(el)
 }}
 render()</script></html>
